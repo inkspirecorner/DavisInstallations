@@ -286,7 +286,26 @@ nav a.active {
   font-size: 12px;
   line-height: 1.35;
 }
+.location-pin {
+  display: inline-block;
+  width: 22px;
+  height: 28px;
+  background: #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  position: relative;
+}
 
+.location-pin::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #181818;
+  border-radius: 50%;
+  top: 6px;
+  left: 6px;
+}
 
 /* =========================================================
    SERVICES
