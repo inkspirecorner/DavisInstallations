@@ -288,23 +288,33 @@ nav a.active {
 }
 .location-pin {
   display: inline-block;
-  width: 22px;
-  height: 28px;
-  background: #fff;
+  width: 20px;
+  height: 20px;
+
+  border: 1.5px solid var(--purple-light);
   border-radius: 50% 50% 50% 0;
+
   transform: rotate(-45deg);
+
   position: relative;
+
+  background: transparent;
 }
 
 .location-pin::after {
   content: "";
   position: absolute;
-  width: 9px;
-  height: 9px;
-  background: #181818;
+
+  width: 6px;
+  height: 6px;
+
+  border: 1.5px solid var(--purple-light);
   border-radius: 50%;
-  top: 6px;
-  left: 6px;
+
+  background: transparent;
+
+  top: 5px;
+  left: 5px;
 }
 
 /* =========================================================
