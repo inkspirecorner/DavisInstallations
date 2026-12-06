@@ -22,7 +22,12 @@
 
   --white: #ffffff;
 }
-
+--brand-gradient: linear-gradient(
+  90deg,
+  #9361F5 0%,
+  #A52BD4 50%,
+  #E52BCB 100%
+);
 
 /* =========================================================
    RESET
@@ -223,7 +228,11 @@ nav a.active {
 }
 
 .hero-content h2 span {
-  color: var(--purple-light);
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 .hero-content p {
