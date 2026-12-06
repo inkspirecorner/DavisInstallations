@@ -1259,3 +1259,89 @@ nav a.active {
     animation: none;
   }
 }
+
+/* ===================================
+   MODERN HEADER
+=================================== */
+
+.navbar {
+  height: 100px;
+  background: #080808;
+  padding: 0 5%;
+  border-bottom: 1px solid #303030;
+}
+
+.logo img {
+  display: block;
+  width: 165px;
+  height: auto;
+}
+
+.nav-links {
+  gap: 32px;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  padding: 8px 0;
+  border: none;
+}
+
+.nav-links a.active {
+  color: #ffffff;
+  border: none;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--brand-gradient);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.navbar .quote-btn {
+  display: none;
+}
+
+/* MOBILE HEADER */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    height: 76px;
+    padding: 0 24px;
+  }
+
+  .logo img {
+    width: 125px;
+  }
+
+  .nav-links {
+    top: 76px;
+    gap: 0;
+  }
+
+  .nav-links a {
+    padding: 16px 24px;
+    border-bottom: 1px solid #292929;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+}
