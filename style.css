@@ -1345,3 +1345,25 @@ nav a.active {
     display: none;
   }
 }
+
+/* BLACK BUTTON INTERIOR */
+
+.quote-btn,
+.main-btn,
+.outline-btn,
+.outline-btn:visited {
+  background: #080808;
+  border: none;
+}
+
+.quote-btn::after,
+.main-btn::after,
+.outline-btn::after {
+  background: #080808;
+}
+
+.quote-btn:hover,
+.main-btn:hover,
+.outline-btn:hover {
+  background: #080808;
+}
