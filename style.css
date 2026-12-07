@@ -1943,3 +1943,61 @@ nav a.active {
         scroll-behavior: auto;
     }
 }
+
+/* ABOUT PAGE NAVIGATION FIX */
+
+.about-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    background: #080808;
+    border-bottom: 1px solid #542478;
+}
+
+.about-logo img {
+    display: block;
+    width: 180px;
+    height: auto;
+}
+
+.about-nav {
+    margin-left: auto;
+    gap: 30px;
+}
+
+.about-nav a {
+    color: #eeeeee;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.about-nav a.active {
+    color: #a52bd4;
+}
+
+.about-nav a.active::after {
+    background: var(--brand-gradient);
+}
+
+@media (max-width: 768px) {
+
+    .about-header {
+        padding: 15px 6%;
+    }
+
+    .about-logo img {
+        width: 140px;
+    }
+
+    .about-nav {
+        margin-left: 0;
+        gap: 0;
+    }
+
+    .about-menu-icon {
+        margin-left: auto;
+    }
+
+}
