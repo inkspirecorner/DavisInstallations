@@ -2001,3 +2001,595 @@ nav a.active {
     }
 
 }
+
+/* ========================================
+   HLD PROJECT GALLERY
+======================================== */
+
+.gallery-page {
+    margin: 0;
+    padding: 0;
+    background: #0b0b0d;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+.gallery-page * {
+    box-sizing: border-box;
+}
+
+.gallery-page [hidden] {
+    display: none !important;
+}
+
+
+/* GALLERY HERO */
+
+.gallery-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 35px 5% 40px;
+    background:
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(128, 0, 190, 0.17),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at top right,
+            rgba(128, 0, 190, 0.20),
+            transparent 35%
+        ),
+        #0d0b10;
+
+    border-bottom: 1px solid #502363;
+}
+
+
+/* TIRE TRACK BACKGROUND */
+
+.gallery-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        url("./images/tire-texture.png")
+        center center / cover no-repeat;
+
+    opacity: 0.12;
+}
+
+
+/* DIAGONAL PURPLE LIGHTS */
+
+.gallery-light {
+    position: absolute;
+    width: 450px;
+    height: 2px;
+    pointer-events: none;
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #8616d8 25%,
+        #e99aff 50%,
+        #9b20ee 65%,
+        transparent
+    );
+
+    box-shadow:
+        0 0 8px #b52bff,
+        0 0 20px #9018e5,
+        0 0 45px #8d0fd9;
+}
+
+.gallery-light-left {
+    left: -140px;
+    bottom: 28px;
+    transform: rotate(-17deg);
+}
+
+.gallery-light-right {
+    right: -110px;
+    top: 45px;
+    transform: rotate(21deg);
+}
+
+
+/* HERO TEXT */
+
+.gallery-hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    align-items: end;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.gallery-heading {
+    padding-right: 25px;
+}
+
+.gallery-heading h1 {
+    font-size: clamp(38px, 4.6vw, 78px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.gallery-heading h1 span {
+    background: var(
+        --brand-gradient,
+        linear-gradient(
+            90deg,
+            #9361f5,
+            #a52bd4,
+            #e52bcb
+        )
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.gallery-intro {
+    border-left: 1px solid #827489;
+    padding: 5px 0 5px 9%;
+    margin-bottom: 5px;
+}
+
+.gallery-intro p {
+    font-size: clamp(16px, 1.5vw, 23px);
+    line-height: 1.5;
+    color: #dedbe1;
+    max-width: 550px;
+    margin: 0;
+}
+
+
+/* GALLERY MAIN SECTION */
+
+.gallery-main {
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 30px 1.4% 45px;
+
+    background: radial-gradient(
+        ellipse at top left,
+        rgba(91, 13, 130, 0.10),
+        transparent 35%
+    );
+}
+
+
+/* CATEGORY FILTERS */
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 0 auto 30px;
+}
+
+.gallery-filter {
+    appearance: none;
+    border: 1px solid #79528c;
+    border-radius: 50px;
+    padding: 11px 30px;
+    background: transparent;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.gallery-filter:hover {
+    background: #261232;
+    border-color: #b74df5;
+    box-shadow: 0 0 15px #a52bd435;
+}
+
+.gallery-filter.active {
+    background: linear-gradient(
+        90deg,
+        #9515c6,
+        #a51acb
+    );
+
+    border-color: #b330d9;
+}
+
+.gallery-filter:focus-visible,
+.project-card:focus-visible {
+    outline: 2px solid #d48bff;
+    outline-offset: 4px;
+}
+
+
+/* PROJECT GRID */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+/* PROJECT IMAGE CARDS */
+
+.project-card {
+    position: relative;
+    display: block;
+    appearance: none;
+    width: 100%;
+    aspect-ratio: 2.15 / 1;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #765087;
+    border-radius: 14px;
+    background: #151218;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px rgba(147, 43, 212, 0.12);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s ease;
+}
+
+.project-card:hover {
+    border-color: #c268ff;
+
+    box-shadow:
+        0 0 18px rgba(165, 43, 212, 0.35);
+}
+
+.project-card:hover img {
+    transform: scale(1.045);
+}
+
+
+/* HOVER OVERLAY */
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 20px;
+
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.85),
+        transparent 60%
+    );
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-overlay,
+.project-card:focus-visible .project-overlay {
+    opacity: 1;
+}
+
+.project-expand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #c168f5;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.gallery-empty {
+    text-align: center;
+    color: #bdb6c4;
+    padding: 40px 0;
+}
+
+
+/* FULLSCREEN IMAGE PREVIEW */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 65px;
+    border: 0;
+    background: rgba(5, 3, 8, 0.97);
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.gallery-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-lightbox::backdrop {
+    background: #050308;
+}
+
+.gallery-lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    border: 1px solid #684078;
+
+    box-shadow:
+        0 0 35px rgba(165, 43, 212, 0.18);
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #79528c;
+    border-radius: 50%;
+    background: #17101c;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: #7820a8;
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 25px;
+    font-size: 34px;
+}
+
+.lightbox-prev {
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+}
+
+.lightbox-next {
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 15%;
+    right: 15%;
+    text-align: center;
+    color: #dedbe1;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .gallery-hero-inner {
+        grid-template-columns: 55% 45%;
+    }
+
+    .gallery-heading h1 {
+        font-size: clamp(32px, 4.5vw, 60px);
+    }
+
+    .gallery-filters {
+        gap: 10px;
+    }
+
+    .gallery-filter {
+        padding: 10px 20px;
+        font-size: 12px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-card {
+        aspect-ratio: 1.8 / 1;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .gallery-hero {
+        padding: 35px 6%;
+    }
+
+    .gallery-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-heading {
+        padding-right: 0;
+    }
+
+    .gallery-heading h1 {
+        font-size: clamp(32px, 8vw, 52px);
+    }
+
+    .gallery-intro {
+        border-left: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    .gallery-intro p {
+        font-size: 16px;
+    }
+
+    .gallery-light-left {
+        left: -220px;
+        bottom: 10px;
+    }
+
+    .gallery-light-right {
+        right: -220px;
+        top: 20px;
+    }
+
+    .gallery-main {
+        padding: 22px 4% 35px;
+    }
+
+    .gallery-filters {
+        gap: 8px;
+        margin-bottom: 22px;
+    }
+
+    .gallery-filter {
+        font-size: 11px;
+        padding: 10px 14px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .project-card {
+        aspect-ratio: 1.25 / 1;
+        border-radius: 9px;
+    }
+
+    .project-overlay {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .project-expand {
+        width: 25px;
+        height: 25px;
+        font-size: 18px;
+    }
+
+    .gallery-lightbox {
+        padding: 35px;
+    }
+
+    .gallery-lightbox img {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+    }
+
+    .lightbox-prev {
+        left: 5px;
+    }
+
+    .lightbox-next {
+        right: 5px;
+    }
+
+    .lightbox-close {
+        right: 15px;
+        top: 15px;
+    }
+
+}
+
+
+/* SMALL PHONES */
+
+@media (max-width: 400px) {
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        aspect-ratio: 1.7 / 1;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-card,
+    .project-card img,
+    .project-overlay,
+    .gallery-filter {
+        transition: none;
+    }
+
+    .project-card:hover img {
+        transform: none;
+    }
+
+}
