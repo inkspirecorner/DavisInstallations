@@ -2593,3 +2593,7 @@ nav a.active {
     }
 
 }
+.gallery-heading h1 span {
+    display: inline-block;
+    padding-right: 12px;
+}
