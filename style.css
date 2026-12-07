@@ -1367,3 +1367,579 @@ nav a.active {
 .outline-btn:hover {
   background: #080808;
 }
+/* about */
+
+/* ========================================
+   HLD ABOUT PAGE
+======================================== */
+
+.about-page {
+    margin: 0;
+    padding: 0;
+    background: #0b0b0d;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+.about-page * {
+    box-sizing: border-box;
+}
+
+.about-page {
+    scroll-behavior: smooth;
+}
+
+
+/* NAVIGATION */
+
+.about-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 15px 5%;
+    background: #080808;
+    border-bottom: 1px solid #542478;
+    position: relative;
+    z-index: 20;
+}
+
+.about-logo img {
+    display: block;
+    width: 200px;
+    height: auto;
+}
+
+.about-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.about-nav a {
+    position: relative;
+    text-decoration: none;
+    color: #eeeeee;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 12px 0;
+}
+
+.about-nav a:hover {
+    color: #b45cff;
+}
+
+.about-nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg, #9361f5, #e52bcb
+    );
+}
+
+#about-menu-toggle,
+.about-menu-icon {
+    display: none;
+}
+
+
+/* GLOW BUTTONS */
+
+.about-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 13px 25px;
+    border-radius: 5px;
+    background: #080808;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 0 18px #a52bd435;
+    transition: box-shadow 0.3s ease;
+}
+
+.about-button::before {
+    content: "";
+    position: absolute;
+    inset: -200%;
+    z-index: -2;
+    background: conic-gradient(
+        transparent,
+        #9361f5,
+        #a52bd4,
+        #e52bcb,
+        transparent 65%
+    );
+    animation: aboutGlow 3s linear infinite;
+}
+
+.about-button::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: #080808;
+    border-radius: 3px;
+    z-index: -1;
+}
+
+.about-button:hover {
+    box-shadow: 0 0 25px #a52bd480;
+}
+
+@keyframes aboutGlow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* HERO */
+
+.about-hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 70px 5%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,8,10,0.99) 0%,
+            rgba(8,8,10,0.92) 20%,
+            rgba(8,8,10,0.55) 43%,
+            rgba(8,8,10,0.05) 75%
+        ),
+        url("./images/about-hero.png")
+        center right / cover no-repeat;
+}
+
+.about-hero-content {
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+}
+
+.about-eyebrow {
+    display: block;
+    color: #b8b8bd;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.about-accent {
+    width: 42px;
+    height: 3px;
+    margin: 14px 0 20px;
+    background: linear-gradient(
+        90deg, #9361f5, #e52bcb
+    );
+}
+
+.about-hero h1 {
+    margin: 0 0 22px;
+    font-size: clamp(42px, 5.4vw, 82px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 0.98;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.about-hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #9361f5 0%,
+        #a52bd4 50%,
+        #e52bcb 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.about-hero p {
+    max-width: 470px;
+    color: #dedee2;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 0 28px;
+}
+
+
+/* HUNTER'S LEGACY */
+
+.about-legacy {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: center;
+    padding: 45px 7% 60px;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at bottom left,
+            #4a126650,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            #60188a40,
+            transparent 40%
+        ),
+        #101013;
+    border-bottom: 1px solid #343039;
+}
+
+.about-legacy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        url("./images/tire-texture.png")
+        right center / cover no-repeat;
+    opacity: 0.13;
+    z-index: -1;
+}
+
+.about-legacy::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        #9b32e5,
+        transparent 30%,
+        transparent 70%,
+        #9b32e5
+    );
+    box-shadow: 0 0 25px #a52bd460;
+}
+
+.legacy-photo {
+    position: relative;
+    max-width: 390px;
+    width: 85%;
+    margin: -65px auto 0;
+    z-index: 3;
+}
+
+.legacy-photo-frame {
+    transform: rotate(-7deg);
+    padding: 9px;
+    background: #eeeeee;
+    box-shadow: 0 15px 35px #00000090;
+}
+
+.legacy-photo-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+}
+
+.legacy-ribbon {
+    position: absolute;
+    width: 125px;
+    height: auto;
+    bottom: -25px;
+    left: -30px;
+    filter: drop-shadow(0 5px 10px #00000080);
+}
+
+.legacy-content {
+    padding: 15px 0 15px 35px;
+}
+
+.legacy-content h2 {
+    font-size: clamp(26px, 3vw, 42px);
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin: 0 0 18px;
+}
+
+.legacy-content p {
+    color: #dedee2;
+    font-size: 19px;
+    line-height: 1.65;
+    max-width: 700px;
+    margin: 0;
+}
+
+
+/* COMPANY VALUES */
+
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 50px 5%;
+    background: linear-gradient(
+        180deg,
+        #101013,
+        #0b0b0d
+    );
+    border-bottom: 1px solid #29262d;
+}
+
+.about-value {
+    text-align: center;
+    padding: 5px 25px;
+    border-right: 1px solid #353039;
+}
+
+.about-value:last-child {
+    border-right: none;
+}
+
+.about-value svg {
+    width: 58px;
+    height: 58px;
+    color: #b14df5;
+    margin-bottom: 15px;
+}
+
+.about-value h3 {
+    font-size: 23px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.about-value p {
+    font-size: 17px;
+    color: #dddddf;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* BOTTOM CTA */
+
+.about-cta {
+    min-height: 350px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 50px 5%;
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 25%,
+            rgba(8,8,10,0.6) 45%,
+            #08080a 60%,
+            #08080a 100%
+        ),
+        url("./images/about-bottom.png")
+        left center / cover no-repeat;
+}
+
+.about-cta-content {
+    width: 47%;
+}
+
+.about-cta h2 {
+    font-size: clamp(27px, 3.3vw, 46px);
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin: 0 0 15px;
+}
+
+.about-cta p {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #dddddf;
+    margin: 0 0 25px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .about-logo img {
+        width: 165px;
+    }
+
+    .about-nav {
+        gap: 18px;
+    }
+
+    .header-quote {
+        display: none;
+    }
+
+    .about-hero {
+        min-height: 480px;
+    }
+
+    .legacy-content {
+        padding-left: 20px;
+    }
+
+    .legacy-content p {
+        font-size: 17px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .about-header {
+        padding: 15px 6%;
+    }
+
+    .about-logo img {
+        width: 145px;
+    }
+
+    .about-menu-icon {
+        display: block;
+        color: #ffffff;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .about-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #101013;
+        padding: 15px 6%;
+        border-bottom: 1px solid #9361f5;
+    }
+
+    #about-menu-toggle:checked ~ .about-nav {
+        display: flex;
+    }
+
+    .about-nav a {
+        padding: 15px 0;
+    }
+
+    .about-hero {
+        min-height: 550px;
+        align-items: flex-end;
+        padding: 100px 6% 50px;
+        background:
+            linear-gradient(
+                0deg,
+                #08080a 0%,
+                rgba(8,8,10,0.85) 30%,
+                rgba(8,8,10,0.15) 100%
+            ),
+            url("./images/about-hero.png")
+            68% center / cover no-repeat;
+    }
+
+    .about-hero h1 {
+        font-size: clamp(38px, 10vw, 60px);
+    }
+
+    .about-hero p {
+        font-size: 16px;
+    }
+
+    .about-eyebrow {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+
+    .about-legacy {
+        grid-template-columns: 1fr;
+        padding: 45px 7%;
+        gap: 40px;
+    }
+
+    .legacy-photo {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .legacy-ribbon {
+        width: 95px;
+        left: -20px;
+        bottom: -20px;
+    }
+
+    .legacy-content {
+        padding: 0;
+    }
+
+    .legacy-content h2 {
+        font-size: 28px;
+    }
+
+    .about-values {
+        grid-template-columns: 1fr;
+        padding: 15px 7%;
+    }
+
+    .about-value {
+        border-right: none;
+        border-bottom: 1px solid #353039;
+        padding: 30px 10px;
+    }
+
+    .about-value:last-child {
+        border-bottom: none;
+    }
+
+    .about-cta {
+        min-height: 430px;
+        align-items: flex-end;
+        padding: 45px 7%;
+        background:
+            linear-gradient(
+                0deg,
+                #08080a 0%,
+                rgba(8,8,10,0.9) 30%,
+                rgba(8,8,10,0.1) 100%
+            ),
+            url("./images/about-bottom.png")
+            left top / cover no-repeat;
+    }
+
+    .about-cta-content {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-button::before {
+        animation: none;
+    }
+
+    .about-page {
+        scroll-behavior: auto;
+    }
+}
