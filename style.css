@@ -3044,3 +3044,13 @@ nav a.active {
     font-family: inherit;
     cursor: pointer;
 }
+/* Fix browser autofill colors */
+
+.quote-field input:autofill,
+.quote-field input:-webkit-autofill {
+    box-shadow: 0 0 0 1000px #1b1921 inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    caret-color: #ffffff;
+    border: 1px solid #51465e;
+}
