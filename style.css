@@ -3033,3 +3033,14 @@ nav a.active {
     }
 
 }
+/* Quote button correction */
+
+.quote-form button.about-button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: #080808;
+    border-radius: 4px;
+    font-family: inherit;
+    cursor: pointer;
+}
