@@ -2597,3 +2597,140 @@ nav a.active {
     display: inline-block;
     padding-right: 12px;
 }
+
+/* ========================================
+   GALLERY CALL TO ACTION
+======================================== */
+
+.gallery-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: center;
+    padding: 65px 5% 75px;
+
+    background:
+        radial-gradient(
+            ellipse at bottom center,
+            rgba(115, 25, 165, 0.25),
+            transparent 65%
+        ),
+        #0b0b0d;
+
+    border-top: 1px solid #542478;
+}
+
+.gallery-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.gallery-cta .about-eyebrow {
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.gallery-cta h2 {
+    font-size: clamp(32px, 4vw, 60px);
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin: 0 0 18px;
+}
+
+.gallery-cta h2 span {
+    display: inline-block;
+    padding-right: 12px;
+
+    background: var(
+        --brand-gradient,
+        linear-gradient(
+            90deg,
+            #9361F5,
+            #A52BD4,
+            #E52BCB
+        )
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.gallery-cta p {
+    color: #cccccc;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 0 30px;
+}
+
+.gallery-cta .about-button {
+    padding: 15px 35px;
+}
+
+
+/* DIAGONAL PURPLE LIGHTS */
+
+.gallery-cta-light {
+    position: absolute;
+    width: 400px;
+    height: 1px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a52bd4,
+        transparent
+    );
+
+    box-shadow:
+        0 0 10px #a52bd4,
+        0 0 25px #9361f5;
+}
+
+.gallery-cta-light.left {
+    left: -100px;
+    bottom: 55px;
+    transform: rotate(-17deg);
+}
+
+.gallery-cta-light.right {
+    right: -100px;
+    top: 55px;
+    transform: rotate(-17deg);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .gallery-cta {
+        padding: 50px 6% 60px;
+    }
+
+    .gallery-cta .about-eyebrow {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .gallery-cta h2 {
+        font-size: clamp(28px, 7vw, 42px);
+    }
+
+    .gallery-cta p {
+        font-size: 16px;
+    }
+
+    .gallery-cta-light {
+        width: 200px;
+        opacity: 0.5;
+    }
+
+}
