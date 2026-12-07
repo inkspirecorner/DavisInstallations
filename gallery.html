@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Gallery | HLD Sign Solutions</title>
+
+    <meta name="description" content="Explore sign installation, fabrication, channel letters, panel signs and custom graphics by HLD Sign Solutions.">
+
+    <link rel="icon" type="image/png" href="./images/logo.png">
+    <link rel="stylesheet" href="./style.css?v=12">
+</head>
+
+<body class="gallery-page">
+
+    <!-- NAVIGATION -->
+
+    <header class="about-header">
+
+        <a href="./" class="about-logo">
+            <img src="./images/logo.png" alt="HLD Sign Solutions">
+        </a>
+
+        <input type="checkbox" id="about-menu-toggle">
+
+        <label for="about-menu-toggle" class="about-menu-icon">
+            &#9776;
+        </label>
+
+        <nav class="about-nav">
+            <a href="./">Home</a>
+            <a href="./#services">Services</a>
+            <a href="./about.html">About</a>
+            <a href="./gallery.html" class="active">Gallery</a>
+        </nav>
+
+    </header>
+
+
+    <!-- GALLERY HERO -->
+
+    <section class="gallery-hero">
+
+        <div class="gallery-light gallery-light-left"></div>
+        <div class="gallery-light gallery-light-right"></div>
+
+        <div class="gallery-hero-inner">
+
+            <div class="gallery-heading">
+
+                <span class="about-eyebrow">Our Work</span>
+
+                <div class="about-accent"></div>
+
+                <h1>
+                    Project <span>Gallery</span>
+                </h1>
+
+            </div>
+
+            <div class="gallery-intro">
+
+                <p>
+                    A showcase of our sign installations,
+                    fabrication, and custom graphics.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALLERY FILTERS -->
+
+    <main class="gallery-main">
+
+        <div class="gallery-filters">
+
+            <button class="gallery-filter active"
+                    data-filter="all" aria-pressed="true">
+                All Projects
+            </button>
+
+            <button class="gallery-filter"
+                    data-filter="channel" aria-pressed="false">
+                Channel Letters
+            </button>
+
+            <button class="gallery-filter"
+                    data-filter="panel" aria-pressed="false">
+                Panel Signs
+            </button>
+
+            <button class="gallery-filter"
+                    data-filter="vinyl" aria-pressed="false">
+                Vinyl &amp; Graphics
+            </button>
+
+            <button class="gallery-filter"
+                    data-filter="installation" aria-pressed="false">
+                Installations
+            </button>
+
+            <button class="gallery-filter"
+                    data-filter="fabrication" aria-pressed="false">
+                Fabrication
+            </button>
+
+        </div>
+
+
+        <!-- PROJECT IMAGES -->
+
+        <div class="project-grid">
+
+            <!-- PROJECT 1 -->
+
+            <button class="project-card"
+                    data-category="channel installation">
+
+                <img src="./images/gallery-1.png"
+                     alt="Channel letter sign project"
+                     loading="lazy">
+
+                <div class="project-overlay">
+                    <span>Channel Letters</span>
+                    <span class="project-expand">+</span>
+                </div>
+
+            </button>
+
+
+            <!-- PROJECT 2 -->
+
+            <button class="project-card"
+                    data-category="channel installation">
+
+                <img src="./images/gallery-2.png"
+                     alt="Custom storefront signage"
+                     loading="lazy">
+
+                <div class="project-overlay">
+                    <span>Channel Letters</span>
+                    <span class="project-expand">+</span>
+                </div>
+
+            </button>
+
+
+            <!-- PROJECT 3 -->
+
+            <button class="project-card"
+                    data-category="vinyl">
+
+                <img src="./images/gallery-3.png"
+                     alt="Custom window graphics"
+                     loading="lazy">
+
+                <div class="project-overlay">
+                    <span>Vinyl &amp; Graphics</span>
+                    <span class="project-expand">+</span>
+                </div>
+
+            </button>
+
+
+            <!-- PROJECT 4 -->
+
+            <button class="project-card"
+                    data-category="panel installation">
+
+                <img src="./images/gallery-4.png"
+                     alt="Custom panel sign"
+                     loading="lazy">
+
+                <div class="project-overlay">
+                    <span>Panel Signs</span>
+                    <span class="project-expand">+</span>
+                </div>
+
+            </button>
+
+
+            <!-- PROJECT 5 -->
+
+            <button class="project-card"
+                    data-category="installation channel">
+
+                <img src="./images/gallery-5.png"
+                     alt="Commercial sign installation"
+                     loading="lazy">
+
+                <div class="project-overlay">
+                    <span>Sign Installation</span>
+                    <span class="project-expand">+</span>
+                </div>
+
+            </button>
+
+
+            <!-- PROJECT 6 -->
+
+            <button class="project-card"
+                    data-category="fabrication">
+
+                <img src="./images/gallery-6.png"
+                     alt="Custom sign fabrication"
+                     loading="lazy">
+
+                <div class="project-overlay">
+                    <span>Fabrication</span>
+                    <span class="project-expand">+</span>
+                </div>
+
+            </button>
+
+        </div>
+
+        <p class="gallery-empty" hidden>
+            No projects in this category yet.
+        </p>
+
+    </main>
+
+
+    <!-- FULLSCREEN IMAGE PREVIEW -->
+
+    <dialog class="gallery-lightbox" id="gallery-lightbox"
+            aria-label="Project photograph preview">
+
+        <button class="lightbox-close"
+                aria-label="Close image">
+            &times;
+        </button>
+
+        <button class="lightbox-prev"
+                aria-label="Previous image">
+            &#10094;
+        </button>
+
+        <img id="lightbox-image" src="" alt="">
+
+        <button class="lightbox-next"
+                aria-label="Next image">
+            &#10095;
+        </button>
+
+        <div class="lightbox-caption"
+             id="lightbox-caption">
+        </div>
+
+    </dialog>
+
+
+    <!-- GALLERY FUNCTIONALITY -->
+
+    <script>
+
+        const filters = document.querySelectorAll(
+            '.gallery-filter'
+        );
+
+        const projects = Array.from(
+            document.querySelectorAll('.project-card')
+        );
+
+        const emptyMessage = document.querySelector(
+            '.gallery-empty'
+        );
+
+        filters.forEach(filter => {
+
+            filter.addEventListener('click', () => {
+
+                filters.forEach(button => {
+                    button.classList.remove('active');
+                    button.setAttribute('aria-pressed', 'false');
+                });
+
+                filter.classList.add('active');
+                filter.setAttribute('aria-pressed', 'true');
+
+                const category = filter.dataset.filter;
+
+                projects.forEach(project => {
+
+                    const categories =
+                        project.dataset.category.split(' ');
+
+                    project.hidden = !(
+                        category === 'all' ||
+                        categories.includes(category)
+                    );
+
+                });
+
+                emptyMessage.hidden = projects.some(
+                    project => !project.hidden
+                );
+
+            });
+
+        });
+
+
+        // IMAGE PREVIEW
+
+        const lightbox = document.getElementById(
+            'gallery-lightbox'
+        );
+
+        const lightboxImage = document.getElementById(
+            'lightbox-image'
+        );
+
+        const lightboxCaption = document.getElementById(
+            'lightbox-caption'
+        );
+
+        let currentIndex = 0;
+        let visibleProjects = [];
+
+
+        function showImage(index) {
+
+            currentIndex =
+                (index + visibleProjects.length) %
+                visibleProjects.length;
+
+            const image = visibleProjects[currentIndex]
+                .querySelector('img');
+
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.alt;
+
+            lightboxCaption.textContent = image.alt;
+
+        }
+
+
+        projects.forEach(project => {
+
+            project.addEventListener('click', () => {
+
+                visibleProjects = projects.filter(
+                    item => !item.hidden
+                );
+
+                showImage(
+                    visibleProjects.indexOf(project)
+                );
+
+                lightbox.showModal();
+
+                document.body.style.overflow = 'hidden';
+
+            });
+
+        });
+
+
+        document.querySelector('.lightbox-close')
+            .addEventListener('click', () => {
+
+                lightbox.close();
+
+            });
+
+
+        document.querySelector('.lightbox-prev')
+            .addEventListener('click', () => {
+
+                showImage(currentIndex - 1);
+
+            });
+
+
+        document.querySelector('.lightbox-next')
+            .addEventListener('click', () => {
+
+                showImage(currentIndex + 1);
+
+            });
+
+
+        lightbox.addEventListener('click', event => {
+
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+
+        });
+
+
+        lightbox.addEventListener('close', () => {
+
+            document.body.style.overflow = '';
+
+        });
+
+
+        document.addEventListener('keydown', event => {
+
+            if (!lightbox.open) return;
+
+            if (event.key === 'ArrowLeft') {
+                showImage(currentIndex - 1);
+            }
+
+            if (event.key === 'ArrowRight') {
+                showImage(currentIndex + 1);
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
