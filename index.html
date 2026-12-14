@@ -13,14 +13,78 @@
   <link rel="canonical" href="https://hldsignsolutions.com/">
 
 <link rel="stylesheet" href="./style.css?v=22">
-  <script type="application/ld+json">
-  {
+  
+<script type="application/ld+json">
+{
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "HLD Sign Solutions",
-    "url": "https://hldsignsolutions.com/"
-  }
-  </script>
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": "https://hldsignsolutions.com/#website",
+            "name": "HLD Sign Solutions",
+            "url": "https://hldsignsolutions.com/",
+            "publisher": {
+                "@id": "https://hldsignsolutions.com/#organization"
+            }
+        },
+        {
+            "@type": "Organization",
+            "@id": "https://hldsignsolutions.com/#organization",
+            "name": "HLD Sign Solutions",
+            "legalName": "HLD Sign Solutions LLC",
+            "url": "https://hldsignsolutions.com/",
+            "logo": "https://hldsignsolutions.com/images/logo.png",
+            "email": "info@hldsignsolutions.com",
+            "description": "Commercial sign installation, fabrication, maintenance, repair, vinyl graphics, LED retrofits and sign removal services throughout Western Pennsylvania.",
+            "areaServed": [
+                {
+                    "@type": "City",
+                    "name": "Butler, Pennsylvania"
+                },
+                {
+                    "@type": "City",
+                    "name": "Pittsburgh, Pennsylvania"
+                },
+                {
+                    "@type": "Place",
+                    "name": "Western Pennsylvania"
+                }
+            ],
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Commercial Signage Services",
+                "itemListElement": [
+                    {
+                        "@type": "Service",
+                        "name": "Commercial Sign Installation"
+                    },
+                    {
+                        "@type": "Service",
+                        "name": "Sign Fabrication"
+                    },
+                    {
+                        "@type": "Service",
+                        "name": "Sign Maintenance and Repair"
+                    },
+                    {
+                        "@type": "Service",
+                        "name": "Vinyl and Graphics"
+                    },
+                    {
+                        "@type": "Service",
+                        "name": "LED Sign Retrofits"
+                    },
+                    {
+                        "@type": "Service",
+                        "name": "Sign Removal and Replacement"
+                    }
+                ]
+            }
+        }
+    ]
+}
+</script>
+
 </head>
 
 <body>
