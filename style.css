@@ -3054,3 +3054,172 @@ nav a.active {
     caret-color: #ffffff;
     border: 1px solid #51465e;
 }
+
+/* ========================================
+   CONTACT PAGE
+======================================== */
+
+.contact-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 50px 7% 100px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.contact-card {
+    position: relative;
+    padding: 40px;
+    min-height: 280px;
+    background: linear-gradient(
+        145deg,
+        #18141f 0%,
+        #111014 100%
+    );
+    border: 1px solid rgba(164, 100, 219, 0.22);
+    border-radius: 8px;
+    overflow: hidden;
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    border-color: #a464db;
+    background: linear-gradient(
+        145deg,
+        #21172b 0%,
+        #141117 100%
+    );
+}
+
+.contact-number {
+    position: absolute;
+    top: 30px;
+    right: 35px;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(180, 120, 230, 0.13);
+    line-height: 1;
+}
+
+.contact-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(180, 120, 230, 0.4);
+    border-radius: 6px;
+    color: #b78aff;
+    margin-bottom: 26px;
+}
+
+.contact-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.contact-card h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+.contact-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #bdb9c4;
+    max-width: 420px;
+    margin: 0 0 24px;
+}
+
+.contact-email {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #b78aff;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+a.contact-email:hover {
+    color: #ffffff;
+}
+
+.contact-cta .about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.contact-page .about-nav a.active {
+    color: #b78aff;
+}
+
+
+/* ========================================
+   CONTACT PAGE RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .contact-main {
+        padding: 40px 5% 70px;
+    }
+
+    .contact-grid {
+        gap: 18px;
+    }
+
+    .contact-card {
+        padding: 30px;
+        min-height: 260px;
+    }
+
+    .contact-email {
+        font-size: 14px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .contact-main {
+        padding: 25px 6% 60px;
+    }
+
+    .contact-card {
+        padding: 26px;
+        min-height: auto;
+    }
+
+    .contact-card h2 {
+        font-size: 23px;
+    }
+
+    .contact-number {
+        font-size: 38px;
+        top: 25px;
+        right: 25px;
+    }
+
+    .contact-email {
+        font-size: 14px;
+    }
+
+}
